@@ -9,24 +9,33 @@ from __future__ import annotations
 
 def mean(values: list[float]) -> float:
     """Arithmetic mean of ``values``."""
-    # BUG (backlog #2): an empty list should raise ValueError with a clear message,
-    # not ZeroDivisionError.
+    if not values:
+        raise ValueError("mean() requires at least one value")
     return sum(values) / len(values)
 
 
 def median(values: list[float]) -> float:
     """Median of ``values``.
 
-    BUG (backlog #1): for an even number of values this returns the upper middle
-    element instead of the average of the two middle values.
+    For an even number of values, returns the average of the two middle values.
     """
+    if not values:
+        raise ValueError("median() requires at least one value")
     ordered = sorted(values)
-    return ordered[len(ordered) // 2]
+    middle = len(ordered) // 2
+    if len(ordered) % 2 == 1:
+        return ordered[middle]
+    return (ordered[middle - 1] + ordered[middle]) / 2
 
 
 def mode(values: list[float]) -> float:
     """Most frequent value.
 
-    Not implemented yet (backlog #3).
+    Ties are broken by returning the smallest value.
     """
-    raise NotImplementedError("mode() is not implemented yet")
+    if not values:
+        raise ValueError("mode() requires at least one value")
+    counts: dict[float, int] = {}
+    for value in values:
+        counts[value] = counts.get(value, 0) + 1
+    return min(counts, key=lambda value: (-counts[value], value))
