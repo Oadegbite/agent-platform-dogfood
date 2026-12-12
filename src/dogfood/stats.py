@@ -39,3 +39,24 @@ def mode(values: list[float]) -> float:
     for value in values:
         counts[value] = counts.get(value, 0) + 1
     return min(counts, key=lambda value: (-counts[value], value))
+
+
+def percentile(values: list[float], p: float) -> float:
+    """The ``p``-th percentile of ``values`` using linear interpolation.
+
+    ``p`` is a percentage in the closed range ``[0, 100]``. The value at rank
+    ``(p / 100) * (n - 1)`` is returned, interpolating linearly between the two
+    neighbouring order statistics when the rank is not an integer. With this
+    ("inclusive", numpy-style) definition ``percentile([1, 2, 3, 4], 50)`` is
+    ``2.5``.
+    """
+    if not values:
+        raise ValueError("percentile() requires at least one value")
+    if not 0 <= p <= 100:
+        raise ValueError(f"percentile() requires 0 <= p <= 100, got {p}")
+    ordered = sorted(values)
+    rank = (p / 100) * (len(ordered) - 1)
+    lower = int(rank)
+    upper = min(lower + 1, len(ordered) - 1)
+    weight = rank - lower
+    return ordered[lower] * (1 - weight) + ordered[upper] * weight

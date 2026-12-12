@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from dogfood.stats import mean, median, mode  # noqa: E402
+from dogfood.stats import mean, median, mode, percentile  # noqa: E402
 
 
 class TestMean(unittest.TestCase):
@@ -39,6 +39,27 @@ class TestMode(unittest.TestCase):
     def test_mode_of_empty_raises_value_error(self):
         with self.assertRaises(ValueError):
             mode([])
+
+
+class TestPercentile(unittest.TestCase):
+    def test_median_uses_linear_interpolation(self):
+        self.assertAlmostEqual(percentile([1, 2, 3, 4], 50), 2.5)
+
+    def test_bounds_return_min_and_max(self):
+        self.assertEqual(percentile([1, 2, 3, 4], 0), 1)
+        self.assertEqual(percentile([1, 2, 3, 4], 100), 4)
+
+    def test_of_empty_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            percentile([], 50)
+
+    def test_percentile_above_100_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            percentile([1, 2], 150)
+
+    def test_percentile_below_zero_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            percentile([1, 2], -1)
 
 
 if __name__ == "__main__":
