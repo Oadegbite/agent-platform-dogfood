@@ -41,6 +41,7 @@ def mode(values: list[float]) -> float:
     return min(counts, key=lambda value: (-counts[value], value))
 
 
+# Uses linear interpolation between neighbouring order statistics.
 def percentile(values: list[float], p: float) -> float:
     """The ``p``-th percentile of ``values`` using linear interpolation.
 
