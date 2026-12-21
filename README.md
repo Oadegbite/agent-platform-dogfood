@@ -46,3 +46,9 @@ exiting 0**, not "the code looks right".
   test pass.
 - No third-party dependencies.
 - Run the verify command before claiming done.
+
+## Loop 1 fixer smoke
+
+On the `fixture/red-backlog` baseline this branch keeps the stats backlog
+intentionally red for the Loop 1 check->fixer smoke; `scripts/verify.py` is
+expected to fail until the fixer completes the backlog.
