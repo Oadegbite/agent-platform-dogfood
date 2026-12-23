@@ -41,6 +41,18 @@ def mode(values: list[float]) -> float:
     return min(counts, key=lambda value: (-counts[value], value))
 
 
+def variance(values: list[float]) -> float:
+    """Population variance of ``values``.
+
+    The mean of the squared deviations from the arithmetic mean. A single value
+    therefore has a variance of ``0.0``.
+    """
+    if not values:
+        raise ValueError("variance() requires at least one value")
+    average = mean(values)
+    return sum((value - average) ** 2 for value in values) / len(values)
+
+
 # Uses linear interpolation between neighbouring order statistics.
 def percentile(values: list[float], p: float) -> float:
     """The ``p``-th percentile of ``values`` using linear interpolation.
