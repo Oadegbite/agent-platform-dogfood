@@ -46,3 +46,5 @@ exiting 0**, not "the code looks right".
   test pass.
 - No third-party dependencies.
 - Run the verify command before claiming done.
+
+Queue auto-dispatch smoke succeeded.
