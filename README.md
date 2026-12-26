@@ -9,6 +9,8 @@ matters.
 
 > Queue auto-dispatch smoke succeeded.
 
+> This PR also verifies the PR review inbox request-changes flow.
+
 ## Why stdlib only
 
 The platform's headless pool clones a repo into a worktree but does **not** build a
