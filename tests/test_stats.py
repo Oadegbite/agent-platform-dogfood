@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from dogfood.stats import mean, median, mode, percentile  # noqa: E402
+from dogfood.stats import mean, median, mode, percentile, span  # noqa: E402
 
 
 class TestMean(unittest.TestCase):
@@ -39,6 +39,17 @@ class TestMode(unittest.TestCase):
     def test_mode_of_empty_raises_value_error(self):
         with self.assertRaises(ValueError):
             mode([])
+
+
+class TestSpan(unittest.TestCase):
+    def test_span_returns_max_minus_min(self):
+        self.assertEqual(span([1, 5, 2, 3]), 4)
+
+    def test_span_of_empty_raises_value_error(self):
+        with self.assertRaisesRegex(
+            ValueError, r"span\(\) requires at least one value"
+        ):
+            span([])
 
 
 class TestPercentile(unittest.TestCase):
