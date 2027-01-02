@@ -26,19 +26,19 @@ tests/test_stats.py      # stdlib unittest suite; CI + local verify both run it
 scripts/verify.py        # unittest discovery + a summary; the canonical check
 ```
 
-## Backlog (what the platform should pick up)
+## Backlog
 
-The suite is deliberately red on `main`. Each failing test is a real, small task:
+The original backlog is **complete** — `main` is green: `python3 scripts/verify.py`
+reports `12/12 passed, 0 failed`. The items are kept here for history:
 
-1. `median()` returns the wrong value for an even-length list (should average the
-   two middle values).
-2. `mean()` raises `ZeroDivisionError` on an empty list; it should raise
-   `ValueError` with a clear message.
-3. `mode()` is not implemented; it should return the most frequent value and raise
-   `ValueError` on an empty list (ties: return the smallest value).
+1. ✅ `median()` averages the two middle values for an even-length list.
+2. ✅ `mean()` raises `ValueError` (not `ZeroDivisionError`) on an empty list.
+3. ✅ `mode()` returns the most frequent value, breaks ties by returning the
+   smallest value, and raises `ValueError` on an empty list.
 
-Work these one at a time. **Definition of done is `python3 scripts/verify.py`
-exiting 0**, not "the code looks right".
+New work is picked up one small slice at a time from platform tickets, not from
+this list. **Definition of done is `python3 scripts/verify.py` exiting 0**, not
+"the code looks right".
 
 ## Rules for agents
 
